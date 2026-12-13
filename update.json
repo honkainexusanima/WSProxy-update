@@ -1,10 +1,10 @@
 {
   "versionCode": 2,
   "versionName": "1.0.1",
-  "notes": "新增：检查更新。设置页可手动检查，启动时每 3 天自动检查一次；发现新版可直接下载，校验大小与 SHA-256 后交给系统安装器。\n修复：Shadowsocks aes-256-gcm / chacha20-ietf-poly1305 连不上（HKDF 派生长度与 ChaCha20 参数问题）。\n修复：Clash 订阅中 \"- {name: ...}\" 行内写法解析为空的节点。\n优化：隧道内 DNS 改为长连接复用 + 60 秒缓存，首次解析后明显变快。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/vnfZVXz7Mc",
+  "notes": "新增：检查更新。设置页可手动检查，启动时每 3 天自动检查一次；发现新版直接下载，校验大小与 SHA-256 后交给系统安装器。\n修复：Shadowsocks aes-256-gcm / chacha20-ietf-poly1305 连不上（HKDF 派生长度与 ChaCha20 参数问题）。\n修复：Clash 订阅中 \"- {name: ...}\" 行内写法解析为空的节点。\n优化：隧道内 DNS 改为长连接复用 + 60 秒缓存，首次解析后明显变快。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Ue4eQwrQok",
   "apkUrlGithub": "",
-  "size": 2643366,
-  "sha256": "75cc7452529cf8b6c9a48f403b9f385845555f80d2898e30d9ade98620096478",
+  "size": 2643462,
+  "sha256": "6be9178f587e3e7fde090969a1035f7f122dcaa10a57e2c55daa90d78a34bf9f",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
