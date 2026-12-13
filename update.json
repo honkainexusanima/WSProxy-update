@@ -1,11 +1,11 @@
 {
-  "versionCode": 16,
-  "versionName": "1.9.2",
-  "notes": "一次导入多条链接，剪贴板直接吃。\n· 节点页 ➕ 菜单第一项会先看剪贴板：识别到几条就写几条（如「从剪贴板导入（识别到 5 条链接）」），点一下全部入库。\n· 「粘贴 / 输入多条链接」对话框会自动预填剪贴板内容，另加「粘贴剪贴板」按钮；导入按钮实时显示条数（「导入（5 条）」），贴多少条一眼可见。\n· 分隔符不再要求一行一条：换行、空格、逗号、分号、顿号、竖线、引号、尖括号包着都行；从聊天记录或网页里复制的「1. vless://…」「“trojan://…”」这类带编号和标点的也能正确拆开。节点名里有空格或逗号不会被误拆。\n· 也支持整段 Base64 订阅内容直接粘进来解析。\n· 导入按节点指纹去重：已存在的节点自动跳过并提示「跳过重复 N」，不会越导越多；无法解析的链接单独计数。\n· 订阅页同样升级：添加订阅时自动预填剪贴板、实时显示「添加并更新（N 条）」，多行 / 空格 / 逗号分隔都认，重复链接会跳过并提示。\n实测：换行、空格连写、逗号分号混排、引号尖括号包裹、节点名含空格和逗号、含 http 订阅地址混杂六种文本全部按预期拆分；多条链接与 Base64 整段都能解析出正确节点（含后量子加密参数）。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Q22CcjMaJZ",
+  "versionCode": 17,
+  "versionName": "1.9.3",
+  "notes": "修复「各种链接导不进来」，四类原因是真 bug，已全修：\n1. 订阅地址贴进「添加节点」时什么也不做。现在 http/https 地址会被认出来，自动加进订阅列表并在后台下载节点，成功/失败都会提示。\n2. 整段 Base64 / Clash / sing-box 内容被上一版的空链接判断挡在门外，直接提示「没找到可导入的链接」。现在这类内容会走整段解析，按钮也会显示「导入（整段解析）」。\n3. Shadowsocks 老格式（ss:// 后面整段是 base64，即 base64(加密方式:密码@服务器:端口)）解析不出来，很多机场的老节点就是这种。已按 SIP002 与 legacy 双格式重写 SS 解析，顺带补上 ss://…?plugin=v2ray-plugin;mode=websocket;host=…;path=…;tls 和 plugin=obfs-local;obfs=http;obfs-host=… 的插件参数导入（以前分享链接里的插件信息会被静默丢掉）。\n4. 从网页复制带 HTML 实体的链接（&amp;）会丢 TLS，现在先还原再解析。\n另外：导入改成统一通道，节点指纹与订阅链接双向去重；真的导不进来时会弹窗写清原因，例如「2 条 Hysteria2 链接：基于 QUIC，本机暂未实现」「1 条 TUIC 链接：…」，而不是笼统的失败；订阅页粘贴节点链接也会顺手把节点导进来。\n实测 15 种链接形态：SIP002 ss、老式 base64 ss、带插件 ss、ss-2022、vmess（标准/无补位/base64url）、vless（ws/tcp/grpc/httpupgrade、reality 标为暂不支持）、trojan、anytls、socks、中文名、大写 scheme、尾随标点、markdown 链接、HTML 实体，支持的全部解析成功；hysteria2 / tuic / ssr 明确提示暂不支持，不再静默丢弃。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/VyUhvVClTj",
   "apkUrlGithub": "",
-  "size": 2716446,
-  "sha256": "b4c8d9d39c4f7745f48efbebce44f03cf658d9d2b7ef9e7af642bcb2705533b1",
+  "size": 2721962,
+  "sha256": "45743dc4957cba292adb55e88d2038d5be585ef32983db11bb67d770636a850a",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/Q22CcjMaJZ"
+  "apkUrl": "https://aka.doubaocdn.com/s/VyUhvVClTj"
 }
