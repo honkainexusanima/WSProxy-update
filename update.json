@@ -1,10 +1,10 @@
 {
-  "versionCode": 10,
-  "versionName": "1.6.0",
-  "notes": "新增 Shadowsocks 插件支持（Clash / mihomo 的 plugin + plugin-opts）：v2ray-plugin（mode=websocket，可开 tls，即 ss over ws / wss）与 obfs（mode=http 伪装成 HTTP 请求头、mode=tls 伪 TLS 记录层）。之前带插件的 SS 节点会被直接丢弃，现在可以直接用。\n传输分层顺序：TCP → [ plugs ] → SS。v2ray-plugin 复用内置 WebSocket 客户端，obfs 是给 SS 字节流加外壳，均不改变 SS 本身；ShadowTLS 与插件互斥，避免叠层语义混乱。\nv2ray-plugin 的 quic 模式、obfs 的其它 mode 会在节点上给出“不支持”原因而不是静默丢弃。\n实测：本机起 ws / wss / obfs-http / obfs-tls 四种外壳服务端（转发到 sing-box 1.12 的 SS-2022 inbound），各跑 5MB 文件，MD5 全部一致；ShadowTLS v2、httpupgrade / h2 / gRPC、SSH、AnyTLS 回归正常。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/8ONLZl4bIu",
+  "versionCode": 11,
+  "versionName": "1.7.0",
+  "notes": "新增多路复用：VLESS 的 Mux.Cool（sing-box 里叫 h2mux，帧完全一致）。外层一条 VLESS 连接、请求命令发 0x03 不带目标地址，之后每次访问都用 sessionId 在帧里开一条流（元数据：uint16 长度 + uint16 会话 + uint8 状态 + uint8 选项；新建帧再带网络/端口/地址，带数据时再跟 uint16 长度 + 内容），省掉每次建连的 TCP / TLS / 协议握手。\n会话按节点签名缓存复用，同一节点并发多流共用一个外层连接；有 30 秒心跳，会话挂掉下次访问自动重开并重试一次。\n订阅解析：Clash / mihomo 的 smux（仅 protocol: h2mux，默认的 smux 是 kcp 协议、不兼容所以不开启）、sing-box 的 multiplex.protocol: h2mux（默认就是它）；手动添加节点新增“多路复用”勾选框，节点列表显示 · Mux。\n实测：Xray 25.9.11 的 VLESS tcp inbound 下，小请求 200 与 5MB 文件 MD5 一致；第二次请求 7ms（首次 91ms，确认未重建连接），并发 3 条流全部正常；非 mux 的普通 VLESS 回归正常。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/mXL6Jf01Xb",
   "apkUrlGithub": "",
-  "size": 2688774,
-  "sha256": "40e695df4f6c6841612048b8a033d302ea4e853e485aeb21e1e38eedc8b86e0c",
+  "size": 2692250,
+  "sha256": "6dbe55714c5acf3f367e9aaebda3101645a3a369d4d1a237a50197338ee63949",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
