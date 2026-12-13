@@ -1,10 +1,10 @@
 {
-  "versionCode": 4,
-  "versionName": "1.0.3",
-  "notes": "新增：VMess 协议（AEAD 请求头，支持 WS / TCP / TLS 承载，alterId 需为 0，无需内核）。\n新增：SOCKS5 / HTTP(CONNECT) 上游出口节点，支持 socks5://、http:// 分享链接与 Clash 订阅里的同名类型，可带用户名密码。\n新增：订阅卡片显示服务端下发的流量用量与到期剩余天数（subscription-userinfo）。\n优化：手动添加节点可选择 VMess。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/EdghXFGB75",
+  "versionCode": 5,
+  "versionName": "1.1.0",
+  "notes": "新增：sing-box / Hiddify JSON 订阅解析（outbounds 里的 vless / vmess / trojan / shadowsocks / socks / http 自动转成节点）。\n新增：分应用代理。设置页「分应用代理」可多选不走 VPN 的应用，选中的应用直接走系统网络。\n新增：自动选择最快节点。开启后每次测速完自动切到延迟最低的可用节点。\n新增：订阅自动更新。可设置间隔天数（默认 3 天，0 关闭），启动时自动刷新过期订阅。\n新增：直连规则。局域网/私有地址、（可选）.cn 域名、自定义域名列表命中时不经代理直接拨号。\n优化：VLESS flow（xtls-rprx-vision）会明确提示不支持，不再静默失败。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/OSalOf2SF7",
   "apkUrlGithub": "",
-  "size": 2648806,
-  "sha256": "c2af0d542bbcca4a492795433b4873877eeca82314c7901291893f66f6515ec0",
+  "size": 2657190,
+  "sha256": "6d27cf1d42c7a363afac4eb2e13c085873ab29523ecd97d1c2e0c8f63c38328b",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
