@@ -1,10 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "1.1.0",
-  "notes": "新增：sing-box / Hiddify JSON 订阅解析（outbounds 里的 vless / vmess / trojan / shadowsocks / socks / http 自动转成节点）。\n新增：分应用代理。设置页「分应用代理」可多选不走 VPN 的应用，选中的应用直接走系统网络。\n新增：自动选择最快节点。开启后每次测速完自动切到延迟最低的可用节点。\n新增：订阅自动更新。可设置间隔天数（默认 3 天，0 关闭），启动时自动刷新过期订阅。\n新增：直连规则。局域网/私有地址、（可选）.cn 域名、自定义域名列表命中时不经代理直接拨号。\n优化：VLESS flow（xtls-rprx-vision）会明确提示不支持，不再静默失败。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/OSalOf2SF7",
+  "versionCode": 6,
+  "versionName": "1.2.0",
+  "notes": "新增：Shadowsocks-2022（2022-blake3-aes-128-gcm / aes-256-gcm / chacha20-poly1305，BLAKE3 会话子密钥），与 Xray 服务端互通，5MB 文件传输校验一致。\n新增：局域网共享。开启后同网络设备用 SOCKS5（用户名 + 随机密码）连本机代理，设置页显示地址与凭据。\n新增：订阅客户端标识重试。解析不到节点时自动改用 sing-box / v2rayN / Shadowrocket / 浏览器 UA 重试。\n新增：国内站点直连内置约 150 个常用域名（淘宝、B站、微信、网银等），不必手动填规则。\n优化：Clash 订阅里带 plugin 的 Shadowsocks 节点会被跳过，避免加入必然失败的节点。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Hp2YeAtTyz",
   "apkUrlGithub": "",
-  "size": 2657190,
-  "sha256": "6d27cf1d42c7a363afac4eb2e13c085873ab29523ecd97d1c2e0c8f63c38328b",
+  "size": 2666346,
+  "sha256": "2c2ec8a81d29a40cd66beb5d34889f04f752bbac672413262bf8a4621b47e94b",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
