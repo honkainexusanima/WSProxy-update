@@ -1,11 +1,11 @@
 {
-  "versionCode": 28,
-  "versionName": "2.0.2",
-  "notes": "修偶发「连上了却打不开网页」：CDN 节点偶尔会在 TLS 握手末尾把连接重置（日志里是 Remote host terminated the handshake），以前一次失败就直接判死——测速标红、浏览直接报错。\n· 新增建连重试：识别「连接被重置 / 对端中断 / 连接已关闭 / unexpected end」这类偶发错误，自动换一条新 TCP 连接重试一次（间隔 250ms）；超时、证书错误、认证失败这类确定性错误不重试，不会拖慢本来就坏的节点。\n· SOCKS 转发的每个连接与节点测速都走这套重试，测速不再把抽风一次的好节点判成「失败」。\n· 用订阅节点实测：修正前 guessable 节点首连偶发握手中断，修正后连续 3 次握手均正常，YouTube 返回 302 → m.youtube.com。\n· 仍含 2.0.1 的 REALITY 支持与 vision flow 兼容。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/DG7XsgV8AW",
+  "versionCode": 29,
+  "versionName": "2.1.0",
+  "notes": "冷启动节点不再被误判为「连不上」。\n· 测速改成耐心模式：首次失败后按 3s / 8s / 15s 再试三轮，任一轮通了就按真实延迟显示；期间列表里标「复测中」（琥珀色）并说明「首次没连上，正在等它醒过来」，不会被折叠藏起来。\n· TCP 端口先拒后开的节点也会先等 2.5 秒重探一次，再走 HTTP 复测。\n· 三轮都失败才判定失败并折叠，避免把慢热节点当死节点。\n· 浏览转发同样带退避重试：连接被重置等瞬时错误按 250ms / 1.5s 再试两次，超时与证书/认证错误不重试。\n· 实测：模拟冷启动（服务端先不在、6 秒后才起）时，第 1 轮失败、第 2 轮成功，最终延迟 666ms，节点正常参与自动选优。\n· 仍含 REALITY 支持与 vision flow 兼容。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Zj1VFVdEcB",
   "apkUrlGithub": "",
-  "size": 2741550,
-  "sha256": "bc6b944c947cb7c3fe49c107883fdfcfe01b27d1ef2ce64263aa21710b519200",
+  "size": 2742718,
+  "sha256": "6abaf1ddcf871a0c5350bb5e65d083fa7feda012a8df5a39ca5fa8a76f53f640",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/DG7XsgV8AW"
+  "apkUrl": "https://aka.doubaocdn.com/s/Zj1VFVdEcB"
 }
