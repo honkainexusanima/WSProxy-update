@@ -1,10 +1,10 @@
 {
-  "versionCode": 2,
-  "versionName": "1.0.1",
-  "notes": "新增：检查更新。设置页可手动检查，启动时每 3 天自动检查一次；发现新版直接下载，校验大小与 SHA-256 后交给系统安装器。\n修复：Shadowsocks aes-256-gcm / chacha20-ietf-poly1305 连不上（HKDF 派生长度与 ChaCha20 参数问题）。\n修复：Clash 订阅中 \"- {name: ...}\" 行内写法解析为空的节点。\n优化：隧道内 DNS 改为长连接复用 + 60 秒缓存，首次解析后明显变快。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Ue4eQwrQok",
+  "versionCode": 3,
+  "versionName": "1.0.2",
+  "notes": "新增：一键更新节点。节点页右上角「更新」，依次刷新所有订阅，拉回最新节点后自动重新测速。\n新增：自动折叠连不上的节点。测速后把超时/失败的节点收到列表底部一行「展开 N 个连不上的节点」，点一下展开、再点收起；当前选中且连不上的节点始终保留可见。\n优化：测速会同时探测被折叠的节点，恢复后自动回到列表。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/dGzzYRLwe9",
   "apkUrlGithub": "",
-  "size": 2643462,
-  "sha256": "6be9178f587e3e7fde090969a1035f7f122dcaa10a57e2c55daa90d78a34bf9f",
+  "size": 2645794,
+  "sha256": "cde83157f6cae4aa072df64b620608869818c03770b2b19c9cc2a9befb549721",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
