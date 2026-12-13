@@ -1,11 +1,11 @@
 {
-  "versionCode": 23,
-  "versionName": "1.9.9",
-  "notes": "修「检查更新一直说已是最新」，顺带把更新通道重做了一遍。\n· 原因查实：清单只从 jsDelivr 镜像读，而它把 main 分支缓存了好几天。实测同一时刻——cdn.jsdelivr 停在 1.7.0（versionCode 11）、fastly.jsdelivr 停在 1.0.1、raw 是 1.9.8。国内 raw 常被墙，App 于是只读到旧镜像，版本号一比就「已是最新」。\n· 改成并发查 6 个源并取最大版本号：ghfast.top、gh-proxy.com、ghproxy.net、raw.githubusercontent、cdn.jsdelivr、GitHub API，各自带 no-cache 头与时间戳；不再被最慢的源拖住，9 秒封顶。\n· 查之前先调 jsDelivr 的 purge 接口清缓存，实测几秒内 CF 节点就刷新（fastly 域名的缓存清不动，已只当兜底）。\n· 实测（本次）：ghfast 1.3s 返回最新、raw 0.3s 返回最新、ghproxy.net 0.9s（缓存略旧）、jsDelivr 仍是旧版——多源取最大值就能命中新版。\n· 顺手修掉「查失败也算查过」的计时逻辑：只有成功读到清单才记时间，自动检查周期从 3 天缩到 12 小时。\n小屏适配（1.9.6）不变，本次只动更新通道。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/5U9zVZuHne",
+  "versionCode": 24,
+  "versionName": "1.9.10",
+  "notes": "修「下载完装不上」。\n· 根因：清单里漏了 REQUEST_INSTALL_PACKAGES（安装未知应用）权限。Android 8 以后没有它，系统会直接把安装器挡回来——表现就是下载完成、点安装没反应或提示应用未安装，甚至设置里根本找不到本应用的开关。\n· 已补上该权限；点更新时若还没授权，会弹「去设置」，打开本应用的开关后返回应用会自动接着装，不用再点一遍检查更新。\n· 安装前加了完整性检查：先解析下载到的包，确认能解析、包名是 com.wsproxy.app、版本号高于当前版本，不通过就直接说明原因（下载不完整/源站返回网页/版本不对），不再把坏包丢给系统安装器。\n· 安装器打不开时会显示具体异常类型并给出文件路径，方便手动装。\n更新检测（1.9.9 的多源并发）与小屏适配保持不变。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/KlifmCk3Kq",
   "apkUrlGithub": "",
-  "size": 2733018,
-  "sha256": "9045707ade1786f0a91fc196842ff1d23fb21a63bd6899b13ea4a5100d6df177",
+  "size": 2733858,
+  "sha256": "1ce10e44c8f08b88787d652c5160ede5f5b12e72319b34b93106232ef6fa67a1",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/5U9zVZuHne"
+  "apkUrl": "https://aka.doubaocdn.com/s/KlifmCk3Kq"
 }
