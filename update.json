@@ -1,11 +1,11 @@
 {
-  "versionCode": 13,
-  "versionName": "1.8.0",
-  "notes": "对照 Hiddify 5.9.15（内置 sing-box 1.15.0-alpha.13）逐项学习后落地的三项：\n· 自定义路由规则（对照 Hiddify 的 route rules）：每行一条「direct / block / proxy,条件=值」，条件支持 domain、suffix、keyword、regex、ip(CIDR)、port(含区间)，一行多条件为「与」，从上往下先命中先用；proxy 能把内置直连的域名强行拉回隧道。实测 12 个用例全通过。\n· TLS 分片（对照 Hiddify 的 TLS Tricks / sing-box tls.fragment）：ClientHello 被切成 2–4 字节的小包分开发送，可调大小与间隔；另加 SNI 大小写混淆。抓包验证 1000 字节确实拆成 129 个 2–4 字节的段；本机 TLS 服务端与真实订阅节点（WS+TLS over CDN）三种模式都返回 200，握手耗时 1.4–2.0s。\n· 链式代理（对照 Hiddify 的 chain 前置/落地层）：任意节点可设为「前置跳」，主节点连接先从前置跳出去再连主节点服务器，两跳协议可不同。实测 SS-2022（前置）→ VLESS（主）→ 目标 200 OK，80ms。\n回归：h2/httpupgrade/gRPC 三传输、Mux.Cool、SS 插件四模式、ShadowTLS v2、真实订阅节点全部通过。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/rGbNT2hhDV",
+  "versionCode": 14,
+  "versionName": "1.9.0",
+  "notes": "对照 Xray-core 的 VLESS Encryption（Hiddify 5.9.15 同款）落地后量子加密，原来显示「后量子加密暂不支持」的两个真实节点现在可直接连：\n· 协议：VLESS + mlkem768x25519plus.native.0rtt，即 ML-KEM-768（NIST FIPS 203）与 X25519 混合密钥交换，抗「先存后解」的量子攻击。\n· 自实现密码学，零第三方库：ML-KEM-768 全部规范算术（NTT/CBD/压缩/编解码）、BLAKE3（任意长度树哈希 + derive_key）、X25519；ML-KEM 与服务端逐字节互通验证通过。\n· 握手与记录层：1-RTT 握手含 relays 密文、一次性公钥、随机填充，之后按 TLS 式记录层逐条 AEAD 加密（计数器 nonce，满位自动换钥）。\n· 0-RTT 票据续用：首次连接后缓存会话票据，后续重连直接复用，省掉一次完整后量子密钥交换（本地实测 477ms → 19ms）。\n· 节点列表会给这类节点标注「后量子」，订阅里的 Clash YAML / sing-box JSON / v2rayN 链接三种格式都能正确导入该参数。\n实测：本地 sing-box 1.15 与 Xray 25.9.11 服务端上跑通 WS+TLS+PQ，5MB 下载 md5 一致；真实订阅节点（/wse 带后量子加密）连续三次请求 200 OK。其余协议与传输（SS-2022、插件、ShadowTLS、Mux、h2/httpupgrade/gRPC）回归全部通过。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/UaDnPOZCzg",
   "apkUrlGithub": "",
-  "size": 2698294,
-  "sha256": "b6b4ac2bba42fad751fb45dabdd2b66167b53c0b14674e387983b088416ec485",
+  "size": 2709006,
+  "sha256": "2c0607727374f0683d8ec98eac23ed46e7350c6d0c26416c777ff90080c07da8",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/rGbNT2hhDV"
+  "apkUrl": "https://aka.doubaocdn.com/s/UaDnPOZCzg"
 }
