@@ -1,11 +1,11 @@
 {
-  "versionCode": 20,
-  "versionName": "1.9.6",
-  "notes": "这一版只动界面，专治小屏挤成一团。\n· 小屏收紧留白：新增一套按屏幕宽度自动切换的尺寸（最窄 320dp 的小屏、分屏窗口）——页边距 16→10dp、卡片内边距 16→12dp、卡片间距 16→8dp、顶栏 20/16→10/8dp、节点卡片 14→10dp，标题 19→16sp、节点名 18→15sp、列表项名 15→13sp、辅助文字 11→10sp，标签栏与按钮同步缩小。普通屏幕保持原样，不改观感。\n· 列表拿回空间：主界面头部卡片、标签栏整体压扁，节点/订阅列表的可视高度明显变多；悬浮加号 54→46dp、底边距 20→12dp，不再挡住最后一条。\n· 不再被文字撑破：状态行、节点名、副标题、条数统计都加了单行省略，窄屏或系统大字体时只截断不换行、不把按钮挤出去；节点延迟气泡最小宽度 52→42dp。\n· 横屏/矮窗口新增双栏布局：左边状态与连接按钮，右边标签栏加列表，横屏时列表不再被头部卡片压成一条缝；同时取消了锁定不重建的配置，转屏会正常切换这一套。\n· 设置页、手动添加节点/订阅弹窗同步用紧凑内边距，说明文字更容易一屏读完。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Z8FyvPyQDu",
+  "versionCode": 21,
+  "versionName": "1.9.7",
+  "notes": "修「检查更新一直说已是最新」。\n· 找到原因：清单走 jsDelivr 镜像，而它把 main 分支缓存了好几天——实测同一条链接，cdn.jsdelivr 还停在 1.7.0（versionCode 11），fastly.jsdelivr 停在 1.0.1，只有 raw.githubusercontent 是 1.9.6。国内 raw 常被墙，结果只能读到旧镜像，自然检测不到新版。\n· 现在取清单前先调 jsDelivr 的 purge 接口清缓存（实测几秒内 CF 与 FY 两个节点同时刷新），再加 no-cache 请求头，读完仍是最大的版本号为准。\n· 新增两个国内可用的镜像（ghproxy.net、gitmirror）作为兜底，raw 与 GitHub API 保留。\n· 顺手修掉一个坑：之前检查失败也会记一次时间戳，导致 3 天内不再重试；现在只有成功拿到清单才记账，周期也从 3 天缩到 12 小时。\n上一版的小屏适配（1.9.6）逻辑不变，只是让更新通道真的能用。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/4d26UlyvvK",
   "apkUrlGithub": "",
-  "size": 2732298,
-  "sha256": "2bf6104fae7e2a8831f7b0f3d68cd87d0fd5a5589b0fbee8c5c19f92558b7266",
+  "size": 2732114,
+  "sha256": "506c914f992dc2c8a7fbb1dcec0ee1e5e2bd91b9c17c4dd816972cc8bcf61b6e",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/Z8FyvPyQDu"
+  "apkUrl": "https://aka.doubaocdn.com/s/4d26UlyvvK"
 }
