@@ -1,10 +1,10 @@
 {
-  "versionCode": 8,
-  "versionName": "1.4.0",
-  "notes": "新增传输：HTTPUpgrade（v2ray / sing-box 通用的 Upgrade 握手，之后是裸字节流）。\n新增传输：gRPC（gun / gun-lite）。自带极简 HTTP/2 客户端：HPACK 字面量编码、SETTINGS / WINDOW_UPDATE / PING 维护、双向流控，与 sing-box、Xray 的 grpc 传输互通。\n新增传输：HTTP/2（h2），同样走内置 HTTP/2 栈，路径与 Host 可自定义。\n以上三种传输与 ws 一样对 VLESS / VMess / Trojan 通用：分享链接（type=grpc|http|httpupgrade）、Clash（network: grpc/h2/httpupgrade + grpc-opts / h2-opts / http-upgrade-opts）、sing-box 配置都能直接解析；手动添加节点的传输下拉框也加了 HTTPUpgrade / HTTP/2 / gRPC。\n实测：sing-box 1.12 服务端三种传输各跑小请求与 5MB 文件，MD5 全部一致；SSH / AnyTLS 回归正常。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/ovQo6Vo6iU",
+  "versionCode": 9,
+  "versionName": "1.5.0",
+  "notes": "新增协议层：ShadowTLS v2（TLS 握手伪装）。先用一次真正的 TLS 握手（服务端会把它转给真实站点），握手完成后双方按 TLS 记录格式（0x17 0x03 0x03）明文收发，中间人看到的是一条普通 TLS 连接；认证用 HMAC-SHA1(密码, 服务端握手字节) 的前 8 字节放在第一条应用数据记录里，对不上则服务端原样转发给握手站点，表现为普通访问。\nShadowTLS 可套在 Shadowsocks（含 SS-2022）、Trojan、VMess、VLESS 之下，等效于 https 伪装但不修改原协议；节点列表显示 ShadowTLS2 标记，不支持 v1/v3 时给出原因。\n订阅解析：Clash / mihomo 的 plugin: shadow-tls + plugin-opts（host / password / version）；sing-box 的 type: shadowtls 出站 + 其它出站的 detour 引用。手动添加节点新增 ShadowTLS 密码输入框（留空即关闭）。\n实测：本机 sing-box 1.12 shadowtls inbound（detour 到 SS-2022 inbound）+ python TLS 握手站点，小请求 200 与 5MB 文件 MD5 一致；httpupgrade / h2 / gRPC / SSH / AnyTLS 回归正常。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/zolbuVHDlN",
   "apkUrlGithub": "",
-  "size": 2682306,
-  "sha256": "4de007f732ef3b7eb6b57d5423c1103c20be79939abcc782c91f6f0baa6edad6",
+  "size": 2686978,
+  "sha256": "d6ddc1d93195e05baa98cd8f07e3f9cfff1e98b2d2794f928f3299f1b4881595",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
