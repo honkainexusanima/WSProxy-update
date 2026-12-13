@@ -1,10 +1,10 @@
 {
-  "versionCode": 11,
-  "versionName": "1.7.0",
-  "notes": "新增多路复用：VLESS 的 Mux.Cool（sing-box 里叫 h2mux，帧完全一致）。外层一条 VLESS 连接、请求命令发 0x03 不带目标地址，之后每次访问都用 sessionId 在帧里开一条流（元数据：uint16 长度 + uint16 会话 + uint8 状态 + uint8 选项；新建帧再带网络/端口/地址，带数据时再跟 uint16 长度 + 内容），省掉每次建连的 TCP / TLS / 协议握手。\n会话按节点签名缓存复用，同一节点并发多流共用一个外层连接；有 30 秒心跳，会话挂掉下次访问自动重开并重试一次。\n订阅解析：Clash / mihomo 的 smux（仅 protocol: h2mux，默认的 smux 是 kcp 协议、不兼容所以不开启）、sing-box 的 multiplex.protocol: h2mux（默认就是它）；手动添加节点新增“多路复用”勾选框，节点列表显示 · Mux。\n实测：Xray 25.9.11 的 VLESS tcp inbound 下，小请求 200 与 5MB 文件 MD5 一致；第二次请求 7ms（首次 91ms，确认未重建连接），并发 3 条流全部正常；非 mux 的普通 VLESS 回归正常。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/mXL6Jf01Xb",
+  "versionCode": 12,
+  "versionName": "1.7.1",
+  "notes": "订阅实测适配（用 freesocks 机场订阅调的）：\n· 同一个订阅地址按不同客户端标识会返回完全不同的节点——Clash UA 给的是 VLESS 后量子加密节点（encryption: mlkem768x25519plus.native.0rtt.…），v2rayN UA 给的是普通 encryption=none 节点。现在订阅抓取会解析 encryption 字段，若拿到的节点本机不支持就自动换 UA 重取，最后选“可用节点最多”的那份；只要有一份全可用就提前结束，不再多请求。\n· 节点列表会直接标出不可用原因：该节点使用 VLESS 后量子加密（mlkem768x25519plus），暂不支持。避免点了才发现连不上。\n· Clash / mihomo YAML、sing-box JSON、vless:// 分享链接三条解析路径都认 encryption 字段。\n· 实测该订阅：两个节点均解析为 VLESS · WS + TLS，握手 1.6–5.8s，曾有请求成功返回 HTTP/1.1 200 OK；该免费 CDN 节点随后频繁在首帧即关闭 WebSocket（机场侧限流），正好用“折叠连不上节点 + 一键测速”处理。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/RVnyZSWnT7",
   "apkUrlGithub": "",
-  "size": 2692250,
-  "sha256": "6dbe55714c5acf3f367e9aaebda3101645a3a369d4d1a237a50197338ee63949",
+  "size": 2692562,
+  "sha256": "565832337163d9c743b9c0a2d7d740533c90707fc542cd02a7f45dcd52295583",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
