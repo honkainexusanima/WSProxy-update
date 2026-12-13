@@ -1,10 +1,10 @@
 {
-  "versionCode": 3,
-  "versionName": "1.0.2",
-  "notes": "新增：一键更新节点。节点页右上角「更新」，依次刷新所有订阅，拉回最新节点后自动重新测速。\n新增：自动折叠连不上的节点。测速后把超时/失败的节点收到列表底部一行「展开 N 个连不上的节点」，点一下展开、再点收起；当前选中且连不上的节点始终保留可见。\n优化：测速会同时探测被折叠的节点，恢复后自动回到列表。\n优化：检查更新会同时比对多个清单源，取版本号最大的一个，镜像缓存延迟也不会漏版。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/LgQKegl2XA",
+  "versionCode": 4,
+  "versionName": "1.0.3",
+  "notes": "新增：VMess 协议（AEAD 请求头，支持 WS / TCP / TLS 承载，alterId 需为 0，无需内核）。\n新增：SOCKS5 / HTTP(CONNECT) 上游出口节点，支持 socks5://、http:// 分享链接与 Clash 订阅里的同名类型，可带用户名密码。\n新增：订阅卡片显示服务端下发的流量用量与到期剩余天数（subscription-userinfo）。\n优化：手动添加节点可选择 VMess。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/EdghXFGB75",
   "apkUrlGithub": "",
-  "size": 2645822,
-  "sha256": "5bc4f5d8521d4821d5bb0030d68f6418f6235f7b39c15a91b05345d7d2c43099",
+  "size": 2648806,
+  "sha256": "c2af0d542bbcca4a492795433b4873877eeca82314c7901291893f66f6515ec0",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
