@@ -1,11 +1,11 @@
 {
-  "versionCode": 22,
-  "versionName": "1.9.8",
-  "notes": "修「检查更新一直说已是最新」。\n· 真正原因：清单走 jsDelivr 镜像，它把 main 分支缓存了好几天。实测同一时刻：cdn.jsdelivr 还停在 1.7.0（versionCode 11），fastly.jsdelivr 停在 1.0.1，只有 raw.githubusercontent 是 1.9.6。国内 raw 常被墙，App 只能读到旧镜像，版本号一比对自然「已是最新」。\n· 现在取清单前先调 jsDelivr 的 purge 接口清缓存（实测 CF 与 FY 节点几秒内一起刷新），并加 no-cache 请求头；多个源都读到清单时取版本号最大的那个。\n· 镜像重新挑过：jsDelivr 两个域名、raw、ghproxy.net、gh-proxy.com、ghfast.top、GitHub API 共 7 个源，前两个国内常被封、中间几个可用的已实测能返回最新清单。\n· 顺手修掉一个坑：以前检查失败也会记一次时间戳，网络抖一下就 3 天不再重试；现在只有成功读到清单才记账，周期缩到 12 小时。\n上一版的小屏适配（1.9.6）逻辑不变，本次只动更新通道。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/sEFJNtnsnV",
+  "versionCode": 23,
+  "versionName": "1.9.9",
+  "notes": "修「检查更新一直说已是最新」，顺带把更新通道重做了一遍。\n· 原因查实：清单只从 jsDelivr 镜像读，而它把 main 分支缓存了好几天。实测同一时刻——cdn.jsdelivr 停在 1.7.0（versionCode 11）、fastly.jsdelivr 停在 1.0.1、raw 是 1.9.8。国内 raw 常被墙，App 于是只读到旧镜像，版本号一比就「已是最新」。\n· 改成并发查 6 个源并取最大版本号：ghfast.top、gh-proxy.com、ghproxy.net、raw.githubusercontent、cdn.jsdelivr、GitHub API，各自带 no-cache 头与时间戳；不再被最慢的源拖住，9 秒封顶。\n· 查之前先调 jsDelivr 的 purge 接口清缓存，实测几秒内 CF 节点就刷新（fastly 域名的缓存清不动，已只当兜底）。\n· 实测（本次）：ghfast 1.3s 返回最新、raw 0.3s 返回最新、ghproxy.net 0.9s（缓存略旧）、jsDelivr 仍是旧版——多源取最大值就能命中新版。\n· 顺手修掉「查失败也算查过」的计时逻辑：只有成功读到清单才记时间，自动检查周期从 3 天缩到 12 小时。\n小屏适配（1.9.6）不变，本次只动更新通道。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/5U9zVZuHne",
   "apkUrlGithub": "",
-  "size": 2732190,
-  "sha256": "748b0eacfcd7cc95a889adb854b8259363997ad9eb816c2a62e7cac1846fdf6a",
+  "size": 2733018,
+  "sha256": "9045707ade1786f0a91fc196842ff1d23fb21a63bd6899b13ea4a5100d6df177",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/sEFJNtnsnV"
+  "apkUrl": "https://aka.doubaocdn.com/s/5U9zVZuHne"
 }
