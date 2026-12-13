@@ -1,11 +1,11 @@
 {
-  "versionCode": 17,
-  "versionName": "1.9.3",
-  "notes": "修复「各种链接导不进来」，四类原因是真 bug，已全修：\n1. 订阅地址贴进「添加节点」时什么也不做。现在 http/https 地址会被认出来，自动加进订阅列表并在后台下载节点，成功/失败都会提示。\n2. 整段 Base64 / Clash / sing-box 内容被上一版的空链接判断挡在门外，直接提示「没找到可导入的链接」。现在这类内容会走整段解析，按钮也会显示「导入（整段解析）」。\n3. Shadowsocks 老格式（ss:// 后面整段是 base64，即 base64(加密方式:密码@服务器:端口)）解析不出来，很多机场的老节点就是这种。已按 SIP002 与 legacy 双格式重写 SS 解析，顺带补上 ss://…?plugin=v2ray-plugin;mode=websocket;host=…;path=…;tls 和 plugin=obfs-local;obfs=http;obfs-host=… 的插件参数导入（以前分享链接里的插件信息会被静默丢掉）。\n4. 从网页复制带 HTML 实体的链接（&amp;）会丢 TLS，现在先还原再解析。\n另外：导入改成统一通道，节点指纹与订阅链接双向去重；真的导不进来时会弹窗写清原因，例如「2 条 Hysteria2 链接：基于 QUIC，本机暂未实现」「1 条 TUIC 链接：…」，而不是笼统的失败；订阅页粘贴节点链接也会顺手把节点导进来。\n实测 15 种链接形态：SIP002 ss、老式 base64 ss、带插件 ss、ss-2022、vmess（标准/无补位/base64url）、vless（ws/tcp/grpc/httpupgrade、reality 标为暂不支持）、trojan、anytls、socks、中文名、大写 scheme、尾随标点、markdown 链接、HTML 实体，支持的全部解析成功；hysteria2 / tuic / ssr 明确提示暂不支持，不再静默丢弃。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/VyUhvVClTj",
+  "versionCode": 18,
+  "versionName": "1.9.4",
+  "notes": "新增「关闭电池优化」，专治熄屏一段时间后自己断线。\n· 设置页新增「省电与后台」区块，直接显示当前状态（已关闭 / 仍开启），下方一个「关闭电池优化」按钮，点它会弹系统自带的「是否允许忽略电池优化」对话框，选允许即可。\n· 第一次点连接按钮时也会提示一次（只提示一次，可以「以后再说」）：系统开电池优化时，熄屏或待机久了会把代理进程挂起，症状就是突然断线、必须重连——这时候直接点「去关闭」跳到系统对话框。\n· 区分国产 ROM：会按机型提示各自额外的自启动 / 后台限制入口，小米 Redmi → 省电策略无限制 + 自启动；华为荣耀 → 启动管理改手动三项全开；OPPO realme 一加 → 允许后台运行；vivo iQOO → 允许后台高耗电；三星 → 加入永不休眠的应用。\n· 系统不允许直接弹窗时（部分 ROM 会拦），自动退到电池优化列表页，让你手动添加。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/J6VzGl5OXh",
   "apkUrlGithub": "",
-  "size": 2721962,
-  "sha256": "45743dc4957cba292adb55e88d2038d5be585ef32983db11bb67d770636a850a",
+  "size": 2725582,
+  "sha256": "028d755f64cd877aea4dd86705dfb7bbba68d2f519ad1fcf005c2b2589c814a2",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/VyUhvVClTj"
+  "apkUrl": "https://aka.doubaocdn.com/s/J6VzGl5OXh"
 }
