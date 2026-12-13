@@ -1,10 +1,10 @@
 {
-  "versionCode": 9,
-  "versionName": "1.5.0",
-  "notes": "新增协议层：ShadowTLS v2（TLS 握手伪装）。先用一次真正的 TLS 握手（服务端会把它转给真实站点），握手完成后双方按 TLS 记录格式（0x17 0x03 0x03）明文收发，中间人看到的是一条普通 TLS 连接；认证用 HMAC-SHA1(密码, 服务端握手字节) 的前 8 字节放在第一条应用数据记录里，对不上则服务端原样转发给握手站点，表现为普通访问。\nShadowTLS 可套在 Shadowsocks（含 SS-2022）、Trojan、VMess、VLESS 之下，等效于 https 伪装但不修改原协议；节点列表显示 ShadowTLS2 标记，不支持 v1/v3 时给出原因。\n订阅解析：Clash / mihomo 的 plugin: shadow-tls + plugin-opts（host / password / version）；sing-box 的 type: shadowtls 出站 + 其它出站的 detour 引用。手动添加节点新增 ShadowTLS 密码输入框（留空即关闭）。\n实测：本机 sing-box 1.12 shadowtls inbound（detour 到 SS-2022 inbound）+ python TLS 握手站点，小请求 200 与 5MB 文件 MD5 一致；httpupgrade / h2 / gRPC / SSH / AnyTLS 回归正常。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/zolbuVHDlN",
+  "versionCode": 10,
+  "versionName": "1.6.0",
+  "notes": "新增 Shadowsocks 插件支持（Clash / mihomo 的 plugin + plugin-opts）：v2ray-plugin（mode=websocket，可开 tls，即 ss over ws / wss）与 obfs（mode=http 伪装成 HTTP 请求头、mode=tls 伪 TLS 记录层）。之前带插件的 SS 节点会被直接丢弃，现在可以直接用。\n传输分层顺序：TCP → [ plugs ] → SS。v2ray-plugin 复用内置 WebSocket 客户端，obfs 是给 SS 字节流加外壳，均不改变 SS 本身；ShadowTLS 与插件互斥，避免叠层语义混乱。\nv2ray-plugin 的 quic 模式、obfs 的其它 mode 会在节点上给出“不支持”原因而不是静默丢弃。\n实测：本机起 ws / wss / obfs-http / obfs-tls 四种外壳服务端（转发到 sing-box 1.12 的 SS-2022 inbound），各跑 5MB 文件，MD5 全部一致；ShadowTLS v2、httpupgrade / h2 / gRPC、SSH、AnyTLS 回归正常。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/8ONLZl4bIu",
   "apkUrlGithub": "",
-  "size": 2686978,
-  "sha256": "d6ddc1d93195e05baa98cd8f07e3f9cfff1e98b2d2794f928f3299f1b4881595",
+  "size": 2688774,
+  "sha256": "40e695df4f6c6841612048b8a033d302ea4e853e485aeb21e1e38eedc8b86e0c",
   "page": "https://github.com/honkainexusanima/WSProxy-update"
 }
