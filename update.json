@@ -1,10 +1,11 @@
 {
-  "versionCode": 12,
-  "versionName": "1.7.1",
-  "notes": "订阅实测适配（用 freesocks 机场订阅调的）：\n· 同一个订阅地址按不同客户端标识会返回完全不同的节点——Clash UA 给的是 VLESS 后量子加密节点（encryption: mlkem768x25519plus.native.0rtt.…），v2rayN UA 给的是普通 encryption=none 节点。现在订阅抓取会解析 encryption 字段，若拿到的节点本机不支持就自动换 UA 重取，最后选“可用节点最多”的那份；只要有一份全可用就提前结束，不再多请求。\n· 节点列表会直接标出不可用原因：该节点使用 VLESS 后量子加密（mlkem768x25519plus），暂不支持。避免点了才发现连不上。\n· Clash / mihomo YAML、sing-box JSON、vless:// 分享链接三条解析路径都认 encryption 字段。\n· 实测该订阅：两个节点均解析为 VLESS · WS + TLS，握手 1.6–5.8s，曾有请求成功返回 HTTP/1.1 200 OK；该免费 CDN 节点随后频繁在首帧即关闭 WebSocket（机场侧限流），正好用“折叠连不上节点 + 一键测速”处理。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/RVnyZSWnT7",
+  "versionCode": 13,
+  "versionName": "1.8.0",
+  "notes": "对照 Hiddify 5.9.15（内置 sing-box 1.15.0-alpha.13）逐项学习后落地的三项：\n· 自定义路由规则（对照 Hiddify 的 route rules）：每行一条「direct / block / proxy,条件=值」，条件支持 domain、suffix、keyword、regex、ip(CIDR)、port(含区间)，一行多条件为「与」，从上往下先命中先用；proxy 能把内置直连的域名强行拉回隧道。实测 12 个用例全通过。\n· TLS 分片（对照 Hiddify 的 TLS Tricks / sing-box tls.fragment）：ClientHello 被切成 2–4 字节的小包分开发送，可调大小与间隔；另加 SNI 大小写混淆。抓包验证 1000 字节确实拆成 129 个 2–4 字节的段；本机 TLS 服务端与真实订阅节点（WS+TLS over CDN）三种模式都返回 200，握手耗时 1.4–2.0s。\n· 链式代理（对照 Hiddify 的 chain 前置/落地层）：任意节点可设为「前置跳」，主节点连接先从前置跳出去再连主节点服务器，两跳协议可不同。实测 SS-2022（前置）→ VLESS（主）→ 目标 200 OK，80ms。\n回归：h2/httpupgrade/gRPC 三传输、Mux.Cool、SS 插件四模式、ShadowTLS v2、真实订阅节点全部通过。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/rGbNT2hhDV",
   "apkUrlGithub": "",
-  "size": 2692562,
-  "sha256": "565832337163d9c743b9c0a2d7d740533c90707fc542cd02a7f45dcd52295583",
-  "page": "https://github.com/honkainexusanima/WSProxy-update"
+  "size": 2698294,
+  "sha256": "b6b4ac2bba42fad751fb45dabdd2b66167b53c0b14674e387983b088416ec485",
+  "page": "https://github.com/honkainexusanima/WSProxy-update",
+  "apkUrl": "https://aka.doubaocdn.com/s/rGbNT2hhDV"
 }
