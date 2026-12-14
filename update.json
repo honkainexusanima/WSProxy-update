@@ -1,11 +1,11 @@
 {
-  "versionCode": 29,
-  "versionName": "2.1.0",
-  "notes": "冷启动节点不再被误判为「连不上」。\n· 测速改成耐心模式：首次失败后按 3s / 8s / 15s 再试三轮，任一轮通了就按真实延迟显示；期间列表里标「复测中」（琥珀色）并说明「首次没连上，正在等它醒过来」，不会被折叠藏起来。\n· TCP 端口先拒后开的节点也会先等 2.5 秒重探一次，再走 HTTP 复测。\n· 三轮都失败才判定失败并折叠，避免把慢热节点当死节点。\n· 浏览转发同样带退避重试：连接被重置等瞬时错误按 250ms / 1.5s 再试两次，超时与证书/认证错误不重试。\n· 实测：模拟冷启动（服务端先不在、6 秒后才起）时，第 1 轮失败、第 2 轮成功，最终延迟 666ms，节点正常参与自动选优。\n· 仍含 REALITY 支持与 vision flow 兼容。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Zj1VFVdEcB",
+  "versionCode": 30,
+  "versionName": "2.1.1",
+  "notes": "稳定性修复（针对用着用着闪退）。\n· 修掉低版本安卓必崩的两处：TLS 设置 ALPN 的 setApplicationProtocols 只在 Android 10+ 才有，以前在 Android 7/8/9 上会抛 NoSuchMethodError；VLESS 后量子参数的 base64 解码用了 Android 8 才有的 java.util.Base64，老机器会崩。两处都已按系统版本兼容。\n· 测速过程中的列表刷新改成投递到 RecyclerView 之后再刷，避免「正在布局时通知刷新」引发的 IllegalStateException。\n· 新增崩溃日志：真闪退时会自动把堆栈、机型、系统版本、App 版本写到应用私有目录，下次打开自动弹窗显示并可一键复制，方便定位。\n· 修好复测标记在视图复用时的显示问题。\n· 虚拟机（Robolectric，真跑 Android 界面代码）回归 9 项：冷启动、横竖屏重建、三个页签切换、重进页面、未选节点点连接、节点弹窗、列表四种状态绑定、REALITY 链接解析、节点存储读写，全部通过。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Ee8q2JUNVV",
   "apkUrlGithub": "",
-  "size": 2742718,
-  "sha256": "6abaf1ddcf871a0c5350bb5e65d083fa7feda012a8df5a39ca5fa8a76f53f640",
+  "size": 2744274,
+  "sha256": "1b3014df0ba20f2076ebfa7ada2034422e991dcc69615a5197ec4156dad9d5f2",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/Zj1VFVdEcB"
+  "apkUrl": "https://aka.doubaocdn.com/s/Ee8q2JUNVV"
 }
