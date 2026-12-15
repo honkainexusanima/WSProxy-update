@@ -1,11 +1,11 @@
 {
-  "versionCode": 39,
-  "versionName": "2.5.0",
-  "notes": "按来源看节点。\n· 新增：节点页「排序」菜单里加「只看某个订阅…」，可以只看全部 / 手动添加的 / 某一条订阅的节点，标题栏会标出当前在看哪个来源；订阅多、节点杂的时候不用再靠名字猜。\n· 修：只看某个订阅时，如果那条订阅被删掉，筛选条件会指向一个不存在的订阅，列表突然全空又看不出原因；现在自动退回「全部节点」，空列表也会提示去菜单里换回来。\n· 虚拟机回归 36 项全通过：新增 1 条用例（来源筛选：全部 / 手动 / 订阅 A / 订阅 B 四种取舍互不串）。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/13ZdcIsjVV",
+  "versionCode": 40,
+  "versionName": "2.5.1",
+  "notes": "节点和订阅都能改，编辑入口也更好找。\n· 新增：节点编辑补上 flow（REALITY / Vision 用的 xtls-rprx-vision）和 ALPN 两个字段，以前这两个只能靠链接带进来，手动建的 REALITY 节点跑不起来也没法改。\n· 新增：长按节点多一个「用链接替换这个节点」——粘一条新链接，直接覆盖这台节点的地址 / 端口 / 凭据 / 传输参数，但保留它的位置、置顶状态和「当前节点」身份，测速结果清零重测。订阅节点参数变了不用先删再建。\n· 新增：订阅条目本身点一下就能打开编辑菜单（以前只有长按，很多人根本没发现有编辑功能），可改名称和链接，改链接会立刻重新拉取。\n· 修：改节点参数时如果改的是正在用的那个，隧道仍在用旧参数，得手动断开重连才生效；现在保存后立刻通知隧道换上新参数。\n· 虚拟机回归 37 项全通过：新增 1 条用例（编辑节点是原地替换，不打乱顺序、不碰其他节点，flow / 端口都存对）。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/chR0DgKyH1",
   "apkUrlGithub": "",
-  "size": 2760150,
-  "sha256": "ac6b4949ddebb22dc38b331c35fdecc0ef171ae48a06f83d3c71ac54045c0baf",
+  "size": 2761262,
+  "sha256": "e1d1e4ac2fc04927a680d3031ee32b974b967402233570282a0d0859ef4b30cd",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/13ZdcIsjVV"
+  "apkUrl": "https://aka.doubaocdn.com/s/chR0DgKyH1"
 }
