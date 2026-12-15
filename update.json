@@ -1,11 +1,11 @@
 {
-  "versionCode": 36,
-  "versionName": "2.3.2",
-  "notes": "一键导出 Clash 配置 + 本地代理端口泄漏修复。\n· 新增：订阅页右上角菜单「导出节点为 Clash YAML」，把当前所有节点导成 Clash / mihomo 能直接导入的配置（proxies + 节点选择组 + MATCH 规则），换客户端不用一条条复制链接。支持 vless（含 REALITY 公钥 / short-id / 指纹）、vmess、trojan、shadowsocks、anytls，插件类等本应用做不了的节点会跳过，不会导出一份用不了的配置。\n· 修：本机 SOCKS 端口在处理异常握手时漏关连接——协议版本不对、认证字段太短、地址类型不认识这些早退分支直接 return，socket 留在那儿等 GC，被端口扫描器刷一下就是一串泄漏。现在所有分支统一关闭。\n· 虚拟机回归 30 项全通过：新增 2 条用例（导出 Clash YAML 后重新导入，五种协议的名字 / 密码 / 路径 / REALITY 参数 / 端口逐字段对得上，含带引号的密码；只含不支持协议时也输出合法 YAML 而不是坏文件）。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/ofFEMKcMQE",
+  "versionCode": 37,
+  "versionName": "2.4.0",
+  "notes": "打开应用自动连回来 + 应用内运行日志。\n· 新增：打开应用时如果上次是连着走的、设置里也开着自动连接、VPN 授权还在，就直接把上次的节点连回来（不用每次进来点一下）。用户主动断开后不会再自动连。\n· 新增：设置页「查看运行日志」。连接开始、隧道建立、外网验证成功/失败、节点自动切换、订阅更新成功/失败都记一条，带时间戳，可一键复制发给别人看；日志存本地文件，重启应用还在，超过 256KB 自动重来。\n· 修：以前「被系统或清理软件杀掉进程」和「用户主动断开」都算作未使用状态，导致被杀掉后既不会自动重连、开机自启也失效；现在只有主动断开（通知栏断开、VPN 权限被收）才清标记。\n· 修：开机自启失败（比如系统限制后台启动 VPN）以前是彻底静默，现在会写进运行日志，排错了能看见。\n· 虚拟机回归 33 项全通过：新增 3 条用例（日志只留最近 200 条且最新在最前、日志落盘重启后仍能读回、自动连接必须同时满足「开着走过 + 允许自动连 + 有节点」）。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/SWZ35ECPA6",
   "apkUrlGithub": "",
-  "size": 2755998,
-  "sha256": "ca8b3c6a0f1b484bd164e8fc1d7aed9838c7578e59036dc4a4f1285b13c7adb9",
+  "size": 2758354,
+  "sha256": "c98afd91c6966acedad0783ae21476db9f2489df1e0af4c95b28d5326b60e710",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/ofFEMKcMQE"
+  "apkUrl": "https://aka.doubaocdn.com/s/SWZ35ECPA6"
 }
