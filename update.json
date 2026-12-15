@@ -1,11 +1,11 @@
 {
-  "versionCode": 38,
-  "versionName": "2.4.1",
-  "notes": "搜索更好用、置顶不再被订阅更新冲掉。\n· 新增：搜索支持多关键词（空格分隔，全部命中才算），比如「香港 vless」「jp 01」；匹配范围是名称、服务器、协议、协议备注，几百个节点里定位更准。\n· 新增：长按「测速」按钮只测当前搜索结果（比如搜「香港」后长按，就只测香港那批），测完提示这批里可用几个，不用整表跑一遍。\n· 修：订阅更新会重建节点，之前只保留了测速结果和 id，用户手动置顶的标记被抹掉——每更新一次订阅，置顶就没了；现在置顶一并保留。\n· 虚拟机回归 35 项全通过：新增 2 条用例（多关键词必须全部命中、空搜索全命中；订阅刷新后置顶 / 测速结果 / 节点 id 都保留）。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/U0Cc2mbZdZ",
+  "versionCode": 39,
+  "versionName": "2.5.0",
+  "notes": "按来源看节点。\n· 新增：节点页「排序」菜单里加「只看某个订阅…」，可以只看全部 / 手动添加的 / 某一条订阅的节点，标题栏会标出当前在看哪个来源；订阅多、节点杂的时候不用再靠名字猜。\n· 修：只看某个订阅时，如果那条订阅被删掉，筛选条件会指向一个不存在的订阅，列表突然全空又看不出原因；现在自动退回「全部节点」，空列表也会提示去菜单里换回来。\n· 虚拟机回归 36 项全通过：新增 1 条用例（来源筛选：全部 / 手动 / 订阅 A / 订阅 B 四种取舍互不串）。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/13ZdcIsjVV",
   "apkUrlGithub": "",
-  "size": 2759166,
-  "sha256": "7afe426dd3a7c144f3aea2716c6c69e173547212a00e48a1173b303f345e81ff",
+  "size": 2760150,
+  "sha256": "ac6b4949ddebb22dc38b331c35fdecc0ef171ae48a06f83d3c71ac54045c0baf",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/U0Cc2mbZdZ"
+  "apkUrl": "https://aka.doubaocdn.com/s/13ZdcIsjVV"
 }
