@@ -1,11 +1,11 @@
 {
-  "versionCode": 30,
-  "versionName": "2.1.1",
-  "notes": "稳定性修复（针对用着用着闪退）。\n· 修掉低版本安卓必崩的两处：TLS 设置 ALPN 的 setApplicationProtocols 只在 Android 10+ 才有，以前在 Android 7/8/9 上会抛 NoSuchMethodError；VLESS 后量子参数的 base64 解码用了 Android 8 才有的 java.util.Base64，老机器会崩。两处都已按系统版本兼容。\n· 测速过程中的列表刷新改成投递到 RecyclerView 之后再刷，避免「正在布局时通知刷新」引发的 IllegalStateException。\n· 新增崩溃日志：真闪退时会自动把堆栈、机型、系统版本、App 版本写到应用私有目录，下次打开自动弹窗显示并可一键复制，方便定位。\n· 修好复测标记在视图复用时的显示问题。\n· 虚拟机（Robolectric，真跑 Android 界面代码）回归 9 项：冷启动、横竖屏重建、三个页签切换、重进页面、未选节点点连接、节点弹窗、列表四种状态绑定、REALITY 链接解析、节点存储读写，全部通过。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/Ee8q2JUNVV",
+  "versionCode": 31,
+  "versionName": "2.2.0",
+  "notes": "功能增强 + 小毛病清理。\n· 节点页新增搜索框：输入名称 / 服务器 / 协议即时过滤，标题栏实时显示「共 N 个 · 搜到 M 个」；搜不到时会提示没有匹配节点，方便在有几百个节点的订阅里定位。\n· 长按节点新增「复制分享链接」：vless（含 REALITY 公钥 / ShortId / 指纹）、vmess、trojan、shadowsocks（SIP002）、anytls、socks5、http、ssh 都能还原成标准链接，可直接发给别人或粘到别的客户端。\n· 长按节点新增「仅测此节点」：只测这一个，带冷启动复测（3s / 8s / 15s 三轮，TCP 拒了先等 2.5s 再探），测完直接写回列表并弹出结果，不用等整表测速。\n· 修：节点列表在筛选 / 折叠后为空时，空状态文案与实际不符的问题；搜索状态下的计数与折叠数不再互相打架。\n· 修：测速回调用到的变量在低版本编译器下的捕获问题（避免个别构建下编译不过的运行期异常）。\n· 虚拟机回归扩到 16 项：新增 7 条分享链接往返一致性用例（vless+REALITY、vless+ws+tls、trojan、ss、anytls、socks5、vmess，解析→生成→再解析，字段逐个比对），全部通过。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/cowMyaJNYG",
   "apkUrlGithub": "",
-  "size": 2744274,
-  "sha256": "1b3014df0ba20f2076ebfa7ada2034422e991dcc69615a5197ec4156dad9d5f2",
+  "size": 2747562,
+  "sha256": "622e21c20bc2b324b129120b08d440a8804f74525746e73d93ebf46c4cafb125",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/Ee8q2JUNVV"
+  "apkUrl": "https://aka.doubaocdn.com/s/cowMyaJNYG"
 }
