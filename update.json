@@ -1,11 +1,11 @@
 {
-  "versionCode": 40,
-  "versionName": "2.5.1",
-  "notes": "节点和订阅都能改，编辑入口也更好找。\n· 新增：节点编辑补上 flow（REALITY / Vision 用的 xtls-rprx-vision）和 ALPN 两个字段，以前这两个只能靠链接带进来，手动建的 REALITY 节点跑不起来也没法改。\n· 新增：长按节点多一个「用链接替换这个节点」——粘一条新链接，直接覆盖这台节点的地址 / 端口 / 凭据 / 传输参数，但保留它的位置、置顶状态和「当前节点」身份，测速结果清零重测。订阅节点参数变了不用先删再建。\n· 新增：订阅条目本身点一下就能打开编辑菜单（以前只有长按，很多人根本没发现有编辑功能），可改名称和链接，改链接会立刻重新拉取。\n· 修：改节点参数时如果改的是正在用的那个，隧道仍在用旧参数，得手动断开重连才生效；现在保存后立刻通知隧道换上新参数。\n· 虚拟机回归 37 项全通过：新增 1 条用例（编辑节点是原地替换，不打乱顺序、不碰其他节点，flow / 端口都存对）。",
-  "apkUrlDoubao": "https://aka.doubaocdn.com/s/chR0DgKyH1",
+  "versionCode": 41,
+  "versionName": "2.5.2",
+  "notes": "新增「启动软件时自动更新订阅配置」开关，并把全功能测试补齐到 48 项全通过。\n· 新增：设置页多了「启动软件时自动更新订阅配置」开关（默认开）。打开后每次启动软件都会把列表里的订阅全部重新拉一遍，节点、剩余流量、到期时间都保持最新；关掉则退回原来的「按天数过期才更新」逻辑。启动更新会统计结果：成功提示「已自动更新订阅：XXX（N）」，有失败会附「另有 N 条失败」，全部失败会提示去订阅页手动重试，不会静默失败。\n· 测试：本轮把「测试软件所有功能」落实成自动化回归，新增 11 条用例覆盖导入（纯链接 / 整段 base64 / Clash YAML / 不支持协议的报错）、备份导出后覆盖导入与合并导入、路由规则（block / direct / suffix / 端口 / 局域网直连 / 默认值）、订阅 subscription-userinfo 的流量与到期解析及持久化、版本号读取一致性、设置页新开关的勾选与落盘。全量 48 项在虚拟机上全绿。\n· 顺手修：订阅列表为空时启动不再空跑线程。",
+  "apkUrlDoubao": "https://aka.doubaocdn.com/s/isVi4XVYpj",
   "apkUrlGithub": "",
-  "size": 2761262,
-  "sha256": "e1d1e4ac2fc04927a680d3031ee32b974b967402233570282a0d0859ef4b30cd",
+  "size": 2761594,
+  "sha256": "cf3e3429d0f429b5c09bf25ca9e8f307ff563667cd70064c9282c900f2eb1d51",
   "page": "https://github.com/honkainexusanima/WSProxy-update",
-  "apkUrl": "https://aka.doubaocdn.com/s/chR0DgKyH1"
+  "apkUrl": "https://aka.doubaocdn.com/s/isVi4XVYpj"
 }
